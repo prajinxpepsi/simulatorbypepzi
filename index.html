@@ -130,7 +130,7 @@ function sell(){const idx=state.selected,b=state.plots[idx];if(!b)return;state.c
 state.plots.forEach((b,i)=>{if(b)makeBuilding(plots[i],b.id,b.lv)});renderUI();
 let last=performance.now(),saveTick=0;
 function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.05);last=now;
- const forward=(keys.w?1:0)-(keys.s?1:0),side=(keys.d?1:0)-(keys.a?1:0);if(forward||side){const angle=yaw;const dx=Math.sin(angle)*forward+Math.cos(angle)*side,dz=Math.cos(angle)*forward-Math.sin(angle)*side;const len=Math.hypot(dx,dz)||1;player.position.x+=dx/len*7*dt;player.position.z+=dz/len*7*dt;player.rotation.y=Math.atan2(dx,dz);body.position.y=Math.abs(Math.sin(now*.012))*.06}
+ const forward=(keys.w?1:0)-(keys.s?1:0),side=(keys.d?1:0)-(keys.a?1:0);if(forward||side){const angle=yaw;const dx=-Math.sin(angle)*forward+Math.cos(angle)*side,dz=-Math.cos(angle)*forward-Math.sin(angle)*side;const len=Math.hypot(dx,dz)||1;player.position.x+=dx/len*7*dt;player.position.z+=dz/len*7*dt;player.rotation.y=Math.atan2(dx,dz);body.position.y=Math.abs(Math.sin(now*.012))*.06}
  player.position.x=THREE.MathUtils.clamp(player.position.x,-34,34);player.position.z=THREE.MathUtils.clamp(player.position.z,-29,29);cameraUpdate();renderer.render(scene,camera);
  saveTick+=dt;if(saveTick>5){saveTick=0;state.cash+=income()*5;state.secs+=5;renderUI();save()}
 }
