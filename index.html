@@ -14,7 +14,7 @@ const KEY='simulatorbypepzi-save-v1',N=24;let s={cash:500,plots:Array(N).fill(nu
 const $=x=>document.getElementById(x),fmt=n=>'$'+Math.floor(n).toLocaleString(),type=id=>catalog.find(x=>x.id===id);
 function inc(){return s.plots.reduce((a,b)=>a+(b?type(b.id).i*(1+(b.lv-1)*.65):0),0)}
 function people(){return s.plots.reduce((a,b)=>a+(b?type(b.id).p*(1+(b.lv-1)*.25):0),0)}
-function townLevel(){return 1+Math.floor(s.plots.filter(Boolean).length/4)+Math.floor(s.plots.reduce((a,b)=>a+(b?b.lv-1:0):0)/5)}
+function townLevel(){return 1+Math.floor(s.plots.filter(Boolean).length/4)+Math.floor(s.plots.reduce((a,b)=>a+(b?b.lv-1:0),0)/5)}
 function draw(){ $('cash').textContent=fmt(s.cash);$('income').textContent='$'+inc().toFixed(1)+'/s';$('pop').textContent=Math.floor(people()).toLocaleString();$('level').textContent=townLevel();$('day').textContent='DAY '+(1+Math.floor(s.secs/60));
  const board=$('board');board.innerHTML='';s.plots.forEach((b,k)=>{let x=document.createElement('button');x.className='lot '+(b?'':'empty')+(s.pick===k?' selected':'');if(b){let t=type(b.id);x.innerHTML='<span class="lv">LV '+b.lv+'</span><span class="emoji">'+t.e+'</span><span class="name">'+t.n+'</span>'}else x.innerHTML='<span class="emoji">＋</span><span class="name">EMPTY LOT</span>';x.onclick=()=>{s.pick=k;draw()};board.append(x)});
  const builds=$('builds');builds.innerHTML='';catalog.forEach(t=>{let b=document.createElement('button');b.className='build';b.disabled=!!s.plots[s.pick]||s.cash<t.c;b.innerHTML='<span class="ico">'+t.e+'</span><span class="info"><b>'+t.n+'</b><small>+$'+t.i+'/s · '+t.p+' residents</small></span><span class="cost">'+fmt(t.c)+'</span>';b.onclick=()=>build(t.id);builds.append(b)});
