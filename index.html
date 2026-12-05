@@ -1,31 +1,140 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tiny Town Tycoon</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny Town Tycoon 3D</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
-:root{--bg:#101522;--panel:#1a263b;--line:#30415e;--muted:#9eacc4;--mint:#70e6b8;--gold:#ffd166;--white:#f4f7ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#2b4162,transparent 40%),var(--bg);color:var(--white);font-family:'DM Sans',sans-serif}.app{max-width:1320px;margin:auto;padding:22px}button{font:inherit;cursor:pointer;color:inherit}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#70e6b8,#79a7ff);display:grid;place-items:center;font-size:26px}.brand h1{font:700 23px 'Space Grotesk';margin:0}.brand p{font-size:12px;color:var(--muted);margin:3px 0}.btn{border:1px solid var(--line);background:#ffffff0c;padding:10px 14px;border-radius:11px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}.stat,.panel{background:#1a263bee;border:1px solid var(--line);border-radius:16px}.stat{padding:15px}.stat small{color:var(--muted);font-weight:700;font-size:11px}.stat strong{display:block;font:700 25px 'Space Grotesk';margin-top:6px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h2,.side h3{font:700 16px 'Space Grotesk';margin:0}.panel-head p{font-size:12px;color:var(--muted);margin:4px 0 0}.board-wrap{padding:15px;background:linear-gradient(#17273a,#19313b)}.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.lot{aspect-ratio:1.05;border-radius:12px;border:1px solid #4b766d;background:linear-gradient(145deg,#315a51,#1d3d3c);display:grid;place-items:center;position:relative;overflow:hidden;transition:.15s}.lot:hover{border-color:var(--mint);transform:translateY(-2px)}.lot.selected{outline:2px solid var(--gold);outline-offset:2px}.lot .emoji{font-size:clamp(24px,4vw,42px);filter:drop-shadow(0 4px 3px #0005)}.lot .name{position:absolute;bottom:6px;font-size:9px;font-weight:800;text-shadow:0 2px 4px #000}.lot .lv{position:absolute;right:5px;top:5px;font-size:9px;background:#101a2bcc;padding:3px 5px;border-radius:5px}.lot.empty .emoji{opacity:.25;font-size:22px}.lot.empty .name{color:#b1d0c4;text-shadow:none}.side{display:grid;gap:13px;align-content:start}.side .panel{padding:16px}.side h3{margin-bottom:12px}.builds{display:grid;gap:8px}.build{display:flex;align-items:center;gap:9px;text-align:left;padding:10px;border:1px solid var(--line);background:#ffffff08;border-radius:11px}.build:disabled{opacity:.4;cursor:not-allowed}.build:hover:not(:disabled){border-color:var(--mint)}.build .ico{font-size:24px}.build .info{flex:1}.build b{display:block;font-size:12px}.build small{font-size:10px;color:var(--muted)}.cost{font-size:11px;color:var(--gold);font-weight:800}.selectedbox{border:1px solid var(--line);background:#ffffff08;border-radius:12px;padding:12px}.selectedbox p{font-size:11px;color:var(--muted);line-height:1.5}.action{width:100%;margin-top:6px;background:var(--mint);color:#123126;border:0;border-radius:9px;padding:10px;font-weight:800}.action.alt{background:#ffffff0c;color:var(--white);border:1px solid var(--line)}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#eafff5;color:#15372b;padding:11px 16px;border-radius:11px;font-weight:800;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:820px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.side .panel:first-child{grid-column:1/-1}}@media(max-width:560px){.app{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.stat strong{font-size:21px}.top{align-items:flex-start}.top .btn{font-size:11px}.board{gap:5px}.lot{border-radius:8px}.side{grid-template-columns:1fr}.side .panel:first-child{grid-column:auto}}
-</style></head><body><div class="app">
-<header class="top"><div class="brand"><div class="logo">🏙️</div><div><h1>Tiny Town Tycoon</h1><p>Start small. Build something legendary.</p></div></div><button class="btn" id="save">✓ Saved locally</button></header>
-<section class="stats"><div class="stat"><small>💰 CASH</small><strong id="cash">$500</strong></div><div class="stat"><small>📈 INCOME</small><strong id="income">$0/s</strong></div><div class="stat"><small>🏘️ POPULATION</small><strong id="pop">0</strong></div><div class="stat"><small>⭐ TOWN LEVEL</small><strong id="level">1</strong></div></section>
-<main class="layout"><section class="panel"><div class="panel-head"><div><h2>Your town</h2><p>Pick an empty plot and choose what to build.</p></div><span class="btn" id="day">DAY 1</span></div><div class="board-wrap"><div class="board" id="board"></div></div></section>
-<aside class="side"><section class="panel"><h3>🏗️ Build something</h3><div class="builds" id="builds"></div><p class="hint">Buildings earn money every second. Upgrade them to grow your income!</p></section><section class="panel"><h3>📋 Selected plot</h3><div id="details" class="selectedbox">Select a plot to begin.</div></section></aside></main></div><div class="toast" id="toast"></div>
-<script>
-const catalog=[{id:'cafe',n:'Cozy Cafe',e:'☕',c:100,i:3,p:4,d:'A friendly place for coffee and snacks.'},{id:'shop',n:'Corner Shop',e:'🏪',c:180,i:6,p:8,d:'Everyday essentials for your growing town.'},{id:'park',n:'Town Park',e:'🌳',c:250,i:2,p:18,d:'A green escape that attracts new neighbors.'},{id:'home',n:'Small House',e:'🏡',c:320,i:5,p:22,d:'A comfy home for your residents.'},{id:'pizza',n:'Pizza Place',e:'🍕',c:450,i:13,p:12,d:'Fresh slices and happy customers.'},{id:'arcade',n:'Pixel Arcade',e:'🕹️',c:700,i:22,p:16,d:'The hottest place for high scores.'},{id:'cinema',n:'Mini Cinema',e:'🎬',c:1100,i:34,p:25,d:'Big-screen fun for the whole town.'},{id:'tower',n:'Office Tower',e:'🏢',c:1800,i:58,p:35,d:'A landmark for your booming economy.'}];
-const KEY='simulatorbypepzi-save-v1',N=24;let s={cash:500,plots:Array(N).fill(null),pick:0,secs:0};
-const $=x=>document.getElementById(x),fmt=n=>'$'+Math.floor(n).toLocaleString(),type=id=>catalog.find(x=>x.id===id);
-function inc(){return s.plots.reduce((a,b)=>a+(b?type(b.id).i*(1+(b.lv-1)*.65):0),0)}
-function people(){return s.plots.reduce((a,b)=>a+(b?type(b.id).p*(1+(b.lv-1)*.25):0),0)}
-function townLevel(){return 1+Math.floor(s.plots.filter(Boolean).length/4)+Math.floor(s.plots.reduce((a,b)=>a+(b?b.lv-1:0),0)/5)}
-function draw(){ $('cash').textContent=fmt(s.cash);$('income').textContent='$'+inc().toFixed(1)+'/s';$('pop').textContent=Math.floor(people()).toLocaleString();$('level').textContent=townLevel();$('day').textContent='DAY '+(1+Math.floor(s.secs/60));
- const board=$('board');board.innerHTML='';s.plots.forEach((b,k)=>{let x=document.createElement('button');x.className='lot '+(b?'':'empty')+(s.pick===k?' selected':'');if(b){let t=type(b.id);x.innerHTML='<span class="lv">LV '+b.lv+'</span><span class="emoji">'+t.e+'</span><span class="name">'+t.n+'</span>'}else x.innerHTML='<span class="emoji">＋</span><span class="name">EMPTY LOT</span>';x.onclick=()=>{s.pick=k;draw()};board.append(x)});
- const builds=$('builds');builds.innerHTML='';catalog.forEach(t=>{let b=document.createElement('button');b.className='build';b.disabled=!!s.plots[s.pick]||s.cash<t.c;b.innerHTML='<span class="ico">'+t.e+'</span><span class="info"><b>'+t.n+'</b><small>+$'+t.i+'/s · '+t.p+' residents</small></span><span class="cost">'+fmt(t.c)+'</span>';b.onclick=()=>build(t.id);builds.append(b)});
- const cur=s.plots[s.pick],d=$('details');if(!cur){d.innerHTML='<b>Empty plot #'+(s.pick+1)+'</b><p>Choose a building from the list to develop this space.</p>'}else{let t=type(cur.id),cost=Math.floor(t.c*(.72+cur.lv*.28));d.innerHTML='<b style="font-size:13px">'+t.e+' '+t.n+' · Level '+cur.lv+'</b><p>'+t.d+'<br><b style="color:#70e6b8">+$'+(t.i*(1+(cur.lv-1)*.65)).toFixed(1)+'/second</b></p><button class="action" id="upgrade" '+(s.cash<cost?'disabled':'')+'>⬆ Upgrade · '+fmt(cost)+'</button><button class="action alt" id="sell">Sell · +'+fmt(Math.floor(t.c*.45))+'</button>';$('upgrade').onclick=upgrade;$('sell').onclick=sell}
+:root{color-scheme:dark;--panel:#17243bea;--line:#ffffff26;--mint:#70e6b8;--gold:#ffd166;--white:#f5f7ff;--muted:#c0c9d9}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#101522;color:var(--white);font-family:'DM Sans',sans-serif}#game{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;outline:none}
+.hud{position:fixed;inset:0;pointer-events:none}.top{display:flex;justify-content:space-between;align-items:flex-start;padding:15px;gap:10px}.brand,.stats,.panel,.help,.toast{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);box-shadow:0 8px 30px #0003}.brand{padding:10px 14px;border-radius:14px}.brand b{font:700 19px 'Space Grotesk';display:block}.brand small{color:var(--muted)}.stats{display:flex;gap:18px;padding:11px 15px;border-radius:14px}.stat small{display:block;color:var(--muted);font-size:10px;font-weight:800}.stat strong{font:700 19px 'Space Grotesk'}.right{position:absolute;right:15px;top:104px;width:260px;display:grid;gap:10px;pointer-events:auto}.panel{border-radius:15px;padding:14px}.panel h3{font:700 15px 'Space Grotesk';margin:0 0 10px}.builds{display:grid;gap:7px;max-height:48vh;overflow:auto}.build{display:flex;align-items:center;gap:8px;text-align:left;padding:9px;border:1px solid var(--line);background:#ffffff0b;border-radius:10px;color:var(--white);cursor:pointer}.build:disabled{opacity:.35;cursor:not-allowed}.build:hover:not(:disabled){border-color:var(--mint)}.build .ico{font-size:23px}.build .info{flex:1}.build b{display:block;font-size:11px}.build small{font-size:10px;color:var(--muted)}.cost{font-size:11px;color:var(--gold);font-weight:800}.details{font-size:12px;line-height:1.5;color:var(--muted)}.action{width:100%;margin-top:7px;border:0;border-radius:9px;padding:9px;background:var(--mint);color:#102c23;font-weight:800;cursor:pointer}.action.alt{background:#ffffff12;color:var(--white);border:1px solid var(--line)}.help{position:absolute;left:15px;bottom:15px;border-radius:12px;padding:10px 13px;font-size:12px;color:var(--muted)}.help b{color:white}.center{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);font-size:24px;color:#fff9;text-shadow:0 2px 6px #000;pointer-events:none}.toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 16px;border-radius:10px;font-weight:800;opacity:0;transition:opacity .2s}.toast.show{opacity:1}.mobile{display:none;position:absolute;left:15px;bottom:95px;pointer-events:auto;gap:5px}.mobile button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#17243bcc;color:white;font-size:17px}
+@media(max-width:700px){.top{padding:8px;flex-direction:column}.brand{padding:7px 10px}.brand b{font-size:15px}.stats{gap:10px;padding:8px 10px}.stat strong{font-size:15px}.right{top:120px;right:8px;width:190px}.panel{padding:10px}.panel h3{font-size:13px}.builds{max-height:35vh}.help{left:8px;bottom:8px;max-width:calc(100% - 210px);font-size:10px}.mobile{display:grid;grid-template-columns:repeat(3,42px)}.mobile button:nth-child(1){grid-column:2}.mobile button:nth-child(2){grid-column:1;grid-row:2}.mobile button:nth-child(3){grid-column:2;grid-row:2}.mobile button:nth-child(4){grid-column:3;grid-row:2}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div class="hud">
+ <div class="top">
+  <div class="brand"><b>🏙️ Tiny Town Tycoon 3D</b><small>Walk around. Build your town. Become a tycoon.</small></div>
+  <div class="stats">
+   <div class="stat"><small>💰 CASH</small><strong id="cash">$500</strong></div>
+   <div class="stat"><small>📈 INCOME</small><strong id="income">$0/s</strong></div>
+   <div class="stat"><small>🏘️ PEOPLE</small><strong id="pop">0</strong></div>
+   <div class="stat"><small>⭐ LEVEL</small><strong id="level">1</strong></div>
+  </div>
+ </div>
+ <aside class="right">
+  <section class="panel"><h3>🏗️ Build menu</h3><div class="builds" id="builds"></div></section>
+  <section class="panel"><h3>📍 Nearby plot</h3><div id="details" class="details">Walk close to an empty plot and press <b>E</b>, or click a plot.</div><div id="actions"></div></section>
+ </aside>
+ <div class="help"><b>WASD</b> move · <b>Mouse</b> look · <b>E</b> select nearby plot · <b>Click</b> a plot · <b>Esc</b> unlock mouse</div>
+ <div class="center" id="crosshair">+</div>
+ <div class="mobile" id="mobile"><button data-key="w">▲</button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+ <div class="toast" id="toast"></div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const catalog=[
+ {id:'cafe',n:'Cozy Cafe',e:'☕',c:100,i:3,p:4,color:0xd68a62},
+ {id:'shop',n:'Corner Shop',e:'🏪',c:180,i:6,p:8,color:0x78a9c8},
+ {id:'park',n:'Town Park',e:'🌳',c:250,i:2,p:18,color:0x69a96c},
+ {id:'home',n:'Small House',e:'🏡',c:320,i:5,p:22,color:0xe6c78e},
+ {id:'pizza',n:'Pizza Place',e:'🍕',c:450,i:13,p:12,color:0xd76b55},
+ {id:'arcade',n:'Pixel Arcade',e:'🕹️',c:700,i:22,p:16,color:0x9674c9},
+ {id:'cinema',n:'Mini Cinema',e:'🎬',c:1100,i:34,p:25,color:0x596b9c},
+ {id:'tower',n:'Office Tower',e:'🏢',c:1800,i:58,p:35,color:0x69a9b8}
+];
+const KEY='tiny-town-tycoon-3d-save-v1',N=24;
+let state={cash:500,plots:Array(N).fill(null),secs:0,selected:-1};
+const $=id=>document.getElementById(id),fmt=n=>'$'+Math.floor(n).toLocaleString(),type=id=>catalog.find(x=>x.id===id);
+function income(){return state.plots.reduce((a,b)=>a+(b?type(b.id).i*(1+(b.lv-1)*.65):0),0)}
+function population(){return state.plots.reduce((a,b)=>a+(b?type(b.id).p*(1+(b.lv-1)*.25):0),0)}
+function level(){return 1+Math.floor(state.plots.filter(Boolean).length/4)+Math.floor(state.plots.reduce((a,b)=>a+(b?b.lv-1:0),0)/5)}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&Array.isArray(old.plots)&&old.plots.length===N)state={...state,...old,selected:-1}}catch{}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc8df);scene.fog=new THREE.Fog(0x9bc8df,42,105);
+const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,180);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;$('game').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xeaf6ff,0x647b5c,2));
+const sun=new THREE.DirectionalLight(0xfff0d6,2.4);sun.position.set(-25,38,20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;scene.add(sun);
+const mat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(130,130),mat(0x77a96e));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+function box(parent,x,y,z,w,h,d,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function cylinder(parent,x,y,z,r,h,color){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),mat(color));m.position.set(x,y,z);m.castShadow=true;parent.add(m);return m}
+// Roads and sidewalks form a walkable little neighborhood.
+box(scene,0,.025,0,48,.05,5,0x59636b);box(scene,0,.03,0,5,.06,40,0x59636b);
+for(let z=-18;z<=18;z+=4)box(scene,0,.065,z,.18,.02,1.8,0xf2e5b7);
+for(let x=-22;x<=22;x+=4)box(scene,x,.065,0,1.8,.02,.18,0xf2e5b7);
+const plots=[];
+for(let i=0;i<N;i++){
+ const col=i%6,row=Math.floor(i/6),x=(col-2.5)*7,z=(row-1.5)*7;
+ const group=new THREE.Group();group.position.set(x,0,z);scene.add(group);
+ const pad=box(group,0,.12,0,5.7,.24,5.7,0x9bada0);pad.userData.plotIndex=i;
+ const lawn=box(group,0,.255,0,5.35,.05,5.35,0x5d985e);lawn.userData.plotIndex=i;
+ const border=box(group,0,.32,0,5.48,.07,5.48,0xe6d8ad);border.position.y=.3;group.add(border);
+ const marker=box(group,0,.37,0,1.15,.08,1.15,0xc5e9d4);marker.position.y=.38;marker.material=mat(0xbce6d1,.6);marker.userData.plotIndex=i;
+ plots.push({group,pad,lawn,marker,index:i,x,z,building:null});
 }
-function ping(m){let t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700)}
-function persist(){localStorage.setItem(KEY,JSON.stringify(s));$('save').textContent='✓ Saved locally'}
-function build(id){let t=type(id);if(s.plots[s.pick]||s.cash<t.c)return;s.cash-=t.c;s.plots[s.pick]={id,lv:1};draw();persist();ping(t.n+' built!')}
-function upgrade(){let b=s.plots[s.pick],t=type(b.id),c=Math.floor(t.c*(.72+b.lv*.28));if(s.cash<c)return;s.cash-=c;b.lv++;draw();persist();ping('Building upgraded!')}
-function sell(){let b=s.plots[s.pick];if(!b)return;let t=type(b.id);s.cash+=Math.floor(t.c*.45);s.plots[s.pick]=null;draw();persist();ping('Building sold')}
-$('save').onclick=()=>{persist();ping('Town saved on this device')};
-try{let old=JSON.parse(localStorage.getItem(KEY));if(old&&Array.isArray(old.plots)&&old.plots.length===N)s={...s,...old}}catch(e){}
-draw();setInterval(()=>{s.cash+=inc();s.secs++;$('cash').textContent=fmt(s.cash);$('day').textContent='DAY '+(1+Math.floor(s.secs/60));if(s.secs%5===0)persist();if(s.secs%10===0)draw()},1000);
-</script></body></html>
+// Decorative trees, lamps and distant skyline.
+function tree(x,z){cylinder(scene,x,.8,z,.22,1.6,0x79533a);const crown=new THREE.Mesh(new THREE.SphereGeometry(1.05,9,8),mat(0x397b50));crown.position.set(x,2,z);crown.castShadow=true;scene.add(crown)}
+for(let x=-28;x<=28;x+=7){tree(x,-25);tree(x,25)}
+for(let z=-21;z<=21;z+=7){tree(-31,z);tree(31,z)}
+// Player avatar: simple colorful low-poly character.
+const player=new THREE.Group();scene.add(player);
+const skin=mat(0xf0c49b),shirt=mat(0x397fbd),pants=mat(0x28334a),shoe=mat(0x20242b);
+const body=new THREE.Group();player.add(body);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.55,4,8),shirt);torso.position.y=1.25;torso.castShadow=true;body.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.29,12,10),skin);head.position.y=2.05;head.castShadow=true;body.add(head);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.3,10,7,0,Math.PI*2,0,Math.PI/2),mat(0x493329));hair.position.y=2.17;body.add(hair);
+for(const side of [-1,1]){const leg=box(body,side*.18,.48,0,.22,.75,.25,0x28334a);const foot=box(body,side*.18,.12,-.08,.25,.2,.4,0x20242b);const arm=box(body,side*.48,1.35,0,.18,.7,.2,0xf0c49b);arm.rotation.z=side*.12}
+player.position.set(0,0,13);
+let yaw=0,pitch=-.16,locked=false;
+function cameraUpdate(){const dist=6.8,up=3.1;const offset=new THREE.Vector3(Math.sin(yaw)*dist,up+Math.sin(-pitch)*2,Math.cos(yaw)*dist);camera.position.copy(player.position).add(offset);camera.lookAt(player.position.x,1.35,player.position.z)}
+cameraUpdate();
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='e')selectNearby();if(['w','a','s','d',' '].includes(e.key.toLowerCase()))e.preventDefault()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+renderer.domElement.addEventListener('click',()=>{if(!locked)renderer.domElement.requestPointerLock?.()});
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===renderer.domElement;$('crosshair').style.opacity=locked?'1':'.35'});
+document.addEventListener('mousemove',e=>{if(locked){yaw-=e.movementX*.0025;pitch=Math.max(-.55,Math.min(.35,pitch-e.movementY*.0018))}});
+$('mobile').querySelectorAll('button').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown',e=>{if(locked)return;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(plots.flatMap(p=>[p.pad,p.lawn,p.marker]),false);if(hits.length){const idx=hits[0].object.userData.plotIndex;if(Number.isInteger(idx))choosePlot(idx)}});
+function nearest(){let best=-1,dist=Infinity;plots.forEach(p=>{const d=Math.hypot(player.position.x-p.x,player.position.z-p.z);if(d<dist){dist=d;best=p.index}});return dist<5.2?best:-1}
+function selectNearby(){const n=nearest();if(n>=0)choosePlot(n);else ping('Walk closer to a plot first')}
+function choosePlot(i){state.selected=i;plots.forEach((p,k)=>{p.marker.material=mat(k===i?0xffd166:(state.plots[k]?0x7f9b85:0xbce6d1));p.marker.scale.setScalar(k===i?1.35:1)});renderUI()}
+function ping(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+function makeBuilding(p,id,lv){if(p.building)p.group.remove(p.building);const t=type(id),g=new THREE.Group();p.group.add(g);const c=t.color;
+ if(id==='park'){box(g,0,.48,0,4.5,.18,4.5,0x8eae69);for(const [x,z] of [[-1.3,-1],[1.2,1],[-1,1.2]]){cylinder(g,x,.95,z,.16,1.1,0x79533a);const crown=new THREE.Mesh(new THREE.SphereGeometry(.75,9,8),mat(0x34794b));crown.position.set(x,1.75,z);crown.castShadow=true;g.add(crown)}box(g,0,.62,0,1.8,.12,.45,0xb5a17b)}
+ else {const tall=id==='tower'?7.2:id==='cinema'?3.5:id==='arcade'?3.1:id==='cafe'?2.7:2.5,w=id==='tower'?3.2:3.5;box(g,0,tall/2+.48,0,w,tall,3.4,c);const roof=box(g,0,tall+.52,0,w+.2,.18,3.6,id==='home'?0x984d4a:0x35485a);
+ if(id==='home'){const roof2=new THREE.Mesh(new THREE.ConeGeometry(2.55,1.6,4),mat(0x9a514b));roof2.rotation.y=Math.PI/4;roof2.position.y=tall+1.25;roof2.castShadow=true;g.add(roof2)}
+ for(let y=1;y<tall-.35;y+=1.05)for(let x=-w/2+.55;x<w/2;x+=1.05){box(g,x,y+.48,1.73,.42,.48,.07,0xbde4ec)}
+ box(g,0,.98,1.78,.72,1.25,.12,0x59473b);
+ if(id==='cafe'||id==='pizza'||id==='shop'){box(g,0,tall*.62+ .5,1.82,2,.34,.12,0xffd166)}
+ }
+ p.building=g;p.lawn.visible=false;p.marker.visible=false;
+}
+function removeBuilding(p){if(p.building)p.group.remove(p.building);p.building=null;p.lawn.visible=true;p.marker.visible=true}
+function renderUI(){
+ $('cash').textContent=fmt(state.cash);$('income').textContent='$'+income().toFixed(1)+'/s';$('pop').textContent=Math.floor(population());$('level').textContent=level();
+ const list=$('builds');list.innerHTML='';catalog.forEach(t=>{const b=document.createElement('button');b.className='build';b.disabled=state.selected<0||!!state.plots[state.selected]||state.cash<t.c;b.innerHTML='<span class="ico">'+t.e+'</span><span class="info"><b>'+t.n+'</b><small>+$'+t.i+'/s · '+t.p+' people</small></span><span class="cost">'+fmt(t.c)+'</span>';b.onclick=()=>build(t.id);list.appendChild(b)});
+ const idx=state.selected,d=$('details'),a=$('actions');
+ if(idx<0){d.innerHTML='Walk close to a plot and press <b>E</b>, or click a plot.';a.innerHTML='';return}
+ const b=state.plots[idx],p=plots[idx];
+ if(!b){d.innerHTML='<b>Empty plot #'+(idx+1)+'</b><br>Selected! Choose a building above.';a.innerHTML='<button class="action alt" id="clear">Unselect plot</button>'}
+ else{const t=type(b.id),cost=Math.floor(t.c*(.72+b.lv*.28));d.innerHTML='<b>'+t.e+' '+t.n+' · Level '+b.lv+'</b><br>Earns $'+(t.i*(1+(b.lv-1)*.65)).toFixed(1)+'/second';a.innerHTML='<button class="action" id="upgrade" '+(state.cash<cost?'disabled':'')+'>⬆ Upgrade · '+fmt(cost)+'</button><button class="action alt" id="sell">Sell · +'+fmt(Math.floor(t.c*.45))+'</button>'}
+ if($('clear'))$('clear').onclick=()=>{state.selected=-1;renderUI()};if($('upgrade'))$('upgrade').onclick=upgrade;if($('sell'))$('sell').onclick=sell;
+}
+function build(id){const idx=state.selected,t=type(id);if(idx<0||state.plots[idx]||state.cash<t.c)return;state.cash-=t.c;state.plots[idx]={id,lv:1};makeBuilding(plots[idx],id,1);renderUI();save();ping(t.n+' built!')}
+function upgrade(){const b=state.plots[state.selected],t=type(b.id),c=Math.floor(t.c*(.72+b.lv*.28));if(state.cash<c)return;state.cash-=c;b.lv++;makeBuilding(plots[state.selected],b.id,b.lv);renderUI();save();ping('Building upgraded!')}
+function sell(){const idx=state.selected,b=state.plots[idx];if(!b)return;state.cash+=Math.floor(type(b.id).c*.45);state.plots[idx]=null;removeBuilding(plots[idx]);renderUI();save();ping('Building sold')}
+state.plots.forEach((b,i)=>{if(b)makeBuilding(plots[i],b.id,b.lv)});renderUI();
+let last=performance.now(),saveTick=0;
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.05);last=now;
+ const forward=(keys.w?1:0)-(keys.s?1:0),side=(keys.d?1:0)-(keys.a?1:0);if(forward||side){const angle=yaw;const dx=Math.sin(angle)*forward+Math.cos(angle)*side,dz=Math.cos(angle)*forward-Math.sin(angle)*side;const len=Math.hypot(dx,dz)||1;player.position.x+=dx/len*7*dt;player.position.z+=dz/len*7*dt;player.rotation.y=Math.atan2(dx,dz);body.position.y=Math.abs(Math.sin(now*.012))*.06}
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-34,34);player.position.z=THREE.MathUtils.clamp(player.position.z,-29,29);cameraUpdate();renderer.render(scene,camera);
+ saveTick+=dt;if(saveTick>5){saveTick=0;state.cash+=income()*5;state.secs+=5;renderUI();save()}
+}
+requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>
